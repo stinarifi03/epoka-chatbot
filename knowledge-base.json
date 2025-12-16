@@ -1,0 +1,52 @@
+{
+  "documents": [
+    {
+      "id": "admission_001",
+      "title": "Admission Requirements at Epoka University",
+      "content": "Epoka University admits students who have successfully completed secondary education. Applicants are required to submit a high school diploma or equivalent, transcripts, a completed application form, and identification documents. Some study programs may require entrance exams or interviews. Applications are typically submitted online through the university admissions portal.",
+      "source": "Epoka University Admissions",
+      "url": "https://epoka.edu.al",
+      "category": "admissions"
+    },
+    {
+      "id": "tuition_001",
+      "title": "Tuition Fees and Financial Information",
+      "content": "Tuition fees at Epoka University vary depending on the faculty and program of study. Fees are paid annually or per semester. The university offers scholarships and tuition discounts based on academic performance, financial need, and entrance exam results. Detailed and up-to-date fee information is provided by the Finance Office.",
+      "source": "Epoka University Finance Office",
+      "url": "https://epoka.edu.al",
+      "category": "financial"
+    },
+    {
+      "id": "programs_001",
+      "title": "Academic Programs at Epoka University",
+      "content": "Epoka University offers undergraduate and graduate programs through several faculties, including Engineering and Architecture, Economics and Administrative Sciences, and Law and Social Sciences. Popular programs include Computer Engineering, Business Informatics, Banking and Finance, Architecture, and International Relations.",
+      "source": "Epoka University Academic Catalog",
+      "url": "https://epoka.edu.al",
+      "category": "academics"
+    },
+    {
+      "id": "housing_001",
+      "title": "Student Housing and Accommodation",
+      "content": "Epoka University provides on-campus dormitory facilities for students. The dormitories are located close to academic buildings and include furnished rooms, internet access, study areas, and dining services. Housing availability is limited and priority is given to first-year and international students.",
+      "source": "Epoka University Student Services",
+      "url": "https://epoka.edu.al",
+      "category": "housing"
+    },
+    {
+      "id": "library_001",
+      "title": "Library and Learning Resources",
+      "content": "The Epoka University Library offers access to academic books, journals, electronic databases, and research materials. Students can use individual and group study spaces, computer workstations, and receive research assistance from library staff. Online resources are available to students through the university network.",
+      "source": "Epoka University Library",
+      "url": "https://epoka.edu.al",
+      "category": "services"
+    },
+    {
+      "id": "contact_001",
+      "title": "Contact Information and Campus Location",
+      "content": "Epoka University is located in Tirana, Albania. Students and visitors can contact the university through official email addresses and phone numbers provided on the university website. Administrative offices operate during regular weekday business hours.",
+      "source": "Epoka University Contact Information",
+      "url": "https://epoka.edu.al",
+      "category": "contact"
+    }
+  ]
+}
