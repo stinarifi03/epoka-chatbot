@@ -1,31 +1,857 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Institution Q&A Assistant</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutional Q&A Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            height: 90vh;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            color: #2d3436;
+            font-weight: 700;
+        }
+
+        .logo p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .documents-section {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: #495057;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .documents-list {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            padding: 15px;
+            margin-bottom: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .document-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f1f3f5;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .document-item:last-child {
+            border-bottom: none;
+        }
+
+        .document-item:hover {
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .doc-icon {
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .doc-info h4 {
+            font-size: 15px;
+            color: #2d3436;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .doc-info p {
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        .upload-section {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+        .upload-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .chat-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #e9ecef;
+            background: #f8f9fa;
+        }
+
+        .chat-header h2 {
+            font-size: 22px;
+            color: #2d3436;
+            margin-bottom: 8px;
+        }
+
+        .chat-header p {
+            color: #6c757d;
+            font-size: 15px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background: #fafafa;
+        }
+
+        .welcome-message {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome-message h3 {
+            color: #2d3436;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .welcome-message p {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        .message {
+            margin-bottom: 25px;
+            max-width: 85%;
+        }
+
+        .user-message {
+            margin-left: auto;
+        }
+
+        .message-content {
+            padding: 18px 20px;
+            border-radius: 18px;
+            line-height: 1.5;
+        }
+
+        .assistant-message .message-content {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-top-left-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-message .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-top-right-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: #adb5bd;
+            margin-top: 8px;
+            margin-left: 10px;
+        }
+
+        .user-message .message-time {
+            text-align: right;
+            margin-right: 10px;
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 25px 30px;
+            border-top: 1px solid #e9ecef;
+            background: white;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 18px 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .message-input:focus {
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .send-btn {
+            padding: 0 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* File Upload Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h3 {
+            font-size: 22px;
+            color: #2d3436;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #6c757d;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #f8f9fa;
+            color: #2d3436;
+        }
+
+        .drop-zone {
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .drop-zone i {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .drop-zone p {
+            color: #6c757d;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .drop-zone span {
+            color: #adb5bd;
+            font-size: 14px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: #f8f9fa;
+            color: #6c757d;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .app-container {
+                flex-direction: column;
+                height: 95vh;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: 200px;
+                overflow-y: auto;
+            }
+            
+            .input-container {
+                flex-direction: column;
+            }
+            
+            .send-btn {
+                height: 50px;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header><h1>Institution Q&A Assistant</h1></header>
+    <div class="app-container">
+        <!-- Sidebar with document management -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div>
+                        <h1>Institutional Q&A</h1>
+                        <p>Powered by AI Assistant</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="documents-section">
+                <div class="section-title">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Loaded Documents</span>
+                </div>
+                
+                <div class="documents-list" id="documentsList">
+                    <!-- Documents will be loaded here dynamically -->
+                    <div class="document-item">
+                        <i class="fas fa-file-pdf doc-icon"></i>
+                        <div class="doc-info">
+                            <h4>Company Policy Handbook</h4>
+                            <p>Updated: December 2024 • 45 pages</p>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <i class="fas fa-file-pdf doc-icon"></i>
+                        <div class="doc-info">
+                            <h4>HR Procedures Manual</h4>
+                            <p>Version 3.2 • 62 pages</p>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <i class="fas fa-file-pdf doc-icon"></i>
+                        <div class="doc-info">
+                            <h4>Annual Report 2024</h4>
+                            <p>Financial Review • 120 pages</p>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <i class="fas fa-file-pdf doc-icon"></i>
+                        <div class="doc-info">
+                            <h4>Employee Benefits Guide</h4>
+                            <p>Healthcare & Retirement • 38 pages</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="upload-section">
+                <button class="upload-btn" id="uploadNewBtn">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Add More Documents
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <h2>Institutional Q&A Assistant</h2>
+                <p>Ask questions about your loaded documents. The AI will provide answers based on the content.</p>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <h3>Welcome to Your Institutional Assistant</h3>
+                    <p>I'm ready to answer questions about your loaded documents. You can ask about policies, procedures, or any information contained in the documents listed on the left.</p>
+                    <p><strong>Example questions:</strong> "What is the vacation policy?", "How do I submit an expense report?", "What are the company values?"</p>
+                </div>
+                
+                <!-- Messages will be added here dynamically -->
+            </div>
+            
+            <div class="input-area">
+                <div class="input-container">
+                    <input type="text" class="message-input" id="messageInput" 
+                           placeholder="Ask a question about your institutional documents..." 
+                           autocomplete="off">
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Send
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- File Upload Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add Documents</h3>
+                <button class="close-btn" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="drop-zone" id="dropZone">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag & drop PDF files here</p>
+                <span>or click to browse</span>
+                <input type="file" class="file-input" id="fileInput" accept=".pdf" multiple>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="modal-btn secondary" id="cancelBtn">Cancel</button>
+                <button class="modal-btn primary" id="uploadBtn">Upload Selected Files</button>
+            </div>
+        </div>
+    </div>
 
-    <section>
-      <h2>Upload PDFs</h2>
-      <input type="file" id="fileInput" accept=".pdf">
-      <button id="uploadBtn">Upload</button>
-      <button id="ingestBtn">Ingest All</button>
-      <div id="uploadStatus"></div>
-    </section>
-
-    <section>
-      <h2>Ask a question</h2>
-      <input type="text" id="question" placeholder="Ask about admissions, fees, housing...">
-      <button id="askBtn">Ask</button>
-      <div id="answer"></div>
-      <div id="citations"></div>
-    </section>
-  </div>
-
-  <script src="script.js"></script>
+    <script>
+        // DOM Elements
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const uploadNewBtn = document.getElementById('uploadNewBtn');
+        const uploadModal = document.getElementById('uploadModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const documentsList = document.getElementById('documentsList');
+        
+        // Sample documents data
+        let documents = [
+            { id: 1, name: "Company Policy Handbook", date: "December 2024", pages: 45 },
+            { id: 2, name: "HR Procedures Manual", date: "Version 3.2", pages: 62 },
+            { id: 3, name: "Annual Report 2024", date: "Financial Review", pages: 120 },
+            { id: 4, name: "Employee Benefits Guide", date: "Healthcare & Retirement", pages: 38 }
+        ];
+        
+        // Sample responses for demo
+        const sampleResponses = [
+            "Based on the Company Policy Handbook, employees are entitled to 15 days of paid vacation per year, which increases to 20 days after 3 years of service.",
+            "According to the HR Procedures Manual, expense reports should be submitted within 30 days through the online portal with all receipts attached.",
+            "The Annual Report highlights three core values: Innovation, Integrity, and Collaboration, which guide all company decisions.",
+            "The Employee Benefits Guide states that healthcare enrollment opens every November for coverage beginning January 1st."
+        ];
+        
+        // Initialize
+        function init() {
+            renderDocuments();
+            setupEventListeners();
+            
+            // Focus on input field
+            messageInput.focus();
+        }
+        
+        // Render documents list
+        function renderDocuments() {
+            documentsList.innerHTML = '';
+            
+            documents.forEach(doc => {
+                const docElement = document.createElement('div');
+                docElement.className = 'document-item';
+                docElement.innerHTML = `
+                    <i class="fas fa-file-pdf doc-icon"></i>
+                    <div class="doc-info">
+                        <h4>${doc.name}</h4>
+                        <p>${doc.date} • ${doc.pages} pages</p>
+                    </div>
+                `;
+                documentsList.appendChild(docElement);
+            });
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Send message
+            sendBtn.addEventListener('click', sendMessage);
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Upload modal
+            uploadNewBtn.addEventListener('click', () => {
+                uploadModal.classList.add('active');
+            });
+            
+            closeModalBtn.addEventListener('click', closeModal);
+            cancelBtn.addEventListener('click', closeModal);
+            
+            // File upload handling
+            dropZone.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', handleFileSelect);
+            
+            // Drag and drop
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dropZone.classList.add('dragover');
+                }, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dropZone.classList.remove('dragover');
+                }, false);
+            });
+            
+            dropZone.addEventListener('drop', handleDrop, false);
+            
+            uploadBtn.addEventListener('click', uploadFiles);
+            
+            // Close modal on background click
+            uploadModal.addEventListener('click', (e) => {
+                if (e.target === uploadModal) {
+                    closeModal();
+                }
+            });
+        }
+        
+        // Send message function
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            
+            // Clear input
+            messageInput.value = '';
+            
+            // Disable send button while "processing"
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing';
+            
+            // Simulate AI response after delay
+            setTimeout(() => {
+                // Get a random sample response
+                const randomResponse = sampleResponses[Math.floor(Math.random() * sampleResponses.length)];
+                
+                // Add AI response
+                addMessage(randomResponse, 'assistant');
+                
+                // Re-enable send button
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000 + Math.random() * 1000); // Random delay between 1-2 seconds
+        }
+        
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <div class="message-content">${text}</div>
+                <div class="message-time">${timeString}</div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Close modal
+        function closeModal() {
+            uploadModal.classList.remove('active');
+            // Reset file input
+            fileInput.value = '';
+        }
+        
+        // Handle file selection
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                updateFileInfo(files);
+            }
+        }
+        
+        // Handle drop
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            
+            if (files.length > 0) {
+                updateFileInfo(files);
+                fileInput.files = files;
+            }
+        }
+        
+        // Update file info in UI
+        function updateFileInfo(files) {
+            const fileCount = files.length;
+            dropZone.innerHTML = `
+                <i class="fas fa-file-pdf"></i>
+                <p>${fileCount} file${fileCount > 1 ? 's' : ''} selected</p>
+                <span>${Array.from(files).map(f => f.name).join(', ')}</span>
+                <input type="file" class="file-input" id="fileInput" accept=".pdf" multiple>
+            `;
+            
+            // Re-attach event listener
+            dropZone.querySelector('.file-input').addEventListener('change', handleFileSelect);
+        }
+        
+        // Upload files (simulated)
+        function uploadFiles() {
+            const files = fileInput.files;
+            if (files.length === 0) {
+                alert('Please select at least one PDF file to upload.');
+                return;
+            }
+            
+            // Simulate upload
+            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+            uploadBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Add new documents to the list (in a real app, you would send to backend)
+                Array.from(files).forEach((file, index) => {
+                    const newDoc = {
+                        id: documents.length + index + 1,
+                        name: file.name.replace('.pdf', ''),
+                        date: 'Uploaded just now',
+                        pages: Math.floor(Math.random() * 100) + 10
+                    };
+                    
+                    documents.push(newDoc);
+                });
+                
+                // Update UI
+                renderDocuments();
+                
+                // Show success message
+                addMessage(`Successfully uploaded ${files.length} new document${files.length > 1 ? 's' : ''}. You can now ask questions about them.`, 'assistant');
+                
+                // Close modal and reset
+                closeModal();
+                dropZone.innerHTML = `
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop PDF files here</p>
+                    <span>or click to browse</span>
+                    <input type="file" class="file-input" id="fileInput" accept=".pdf" multiple>
+                `;
+                
+                // Re-attach event listener
+                dropZone.querySelector('.file-input').addEventListener('change', handleFileSelect);
+                
+                // Reset upload button
+                uploadBtn.innerHTML = 'Upload Selected Files';
+                uploadBtn.disabled = false;
+                
+                alert(`Successfully uploaded ${files.length} file${files.length > 1 ? 's' : ''}!`);
+            }, 1500);
+        }
+        
+        // Initialize the app
+        init();
+    </script>
 </body>
 </html>
